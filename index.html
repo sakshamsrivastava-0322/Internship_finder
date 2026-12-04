@@ -70,12 +70,15 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:10px 0 30px}
 <header><div class="w nv"><a class="logo" href="#/home">Intern<span>Path</span></a><nav class="links" id="links"></nav><div class="sp"></div><span id="auth"></span><button class="ib" id="th" aria-label="Toggle theme">◐</button></div></header>
 <main class="w" id="app"></main><footer>InternPath · Sample listings for demonstration</footer>
 <nav class="bot" id="bot"></nav><div class="modal" id="md"><div class="box" id="mb"></div></div><div id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>if(!window.supabase)document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\/script>');</script>
+<script src="config.js"></script>
 <script>
 // ===== Paste your Supabase values here (Project Settings -> API). Leave as is for Demo mode. =====
-const CFG={URL:"https://hiyldllgptjctzikdeal.supabase.co",KEY:"sb_publishable_svd4jdWOK6xvPLs-nbov2w_4mDs3dsB"};
+const FALLBACK_CFG={URL:"https://hiyldllgptjctzikdeal.supabase.co",KEY:"sb_publishable_svd4jdWOK6xvPLs-nbov2w_4mDs3dsB"};
+const CFG={URL:(window.CFG&&(window.CFG.SUPABASE_URL||window.CFG.URL))||FALLBACK_CFG.URL,KEY:(window.CFG&&(window.CFG.SUPABASE_KEY||window.CFG.KEY))||FALLBACK_CFG.KEY};
 // ==============================================================================================
-let sb=null;try{if(/^https?:/.test(CFG.URL))sb=supabase.createClient(CFG.URL,CFG.KEY)}catch(e){}
+let sb=null,sbErr="";try{const sdk=window.supabase||(typeof supabase!=="undefined"?supabase:null);if(!/^https?:/.test(CFG.URL)||!CFG.KEY){sbErr="Add your Supabase URL and key to connect the real database."}else if(!sdk){sbErr="Supabase library could not load from CDN (check internet or adblocker)."}else{sb=sdk.createClient(CFG.URL,CFG.KEY)}}catch(e){sbErr="Supabase init error: "+(e.message||e);console.error(sbErr)}
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||"null"):localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const H=async s=>window.crypto&&crypto.subtle?[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join(""):btoa(s);
@@ -88,11 +91,11 @@ async signIn(e,p){if(sb){const{error}=await sb.auth.signInWithPassword({email:e,
 const u=(LS("ip_users")||{})[e];if(!u||u.p!==await H(p))throw Error("Invalid email or password");LS("ip_user",{id:e,email:e,name:u.n})},
 async signOut(){sb?await sb.auth.signOut():localStorage.removeItem("ip_user")},
 async reset(e){if(!sb)throw Error("Password reset emails need Supabase to be connected");const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:here()});if(error)throw error},
-async profile(u){if(sb){const{data}=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();return data||{}}return LS("ip_prof_"+u.id)||{}},
+async profile(u){if(sb){const{data,error}=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();if(error)throw error;return data||{}}return LS("ip_prof_"+u.id)||{}},
 async saveProfile(u,p){if(sb){const{error}=await sb.from("profiles").upsert({id:u.id,email:u.email,...p});if(error)throw error}else LS("ip_prof_"+u.id,p)},
-async apps(u){if(sb){const{data}=await sb.from("applications").select("job_id,status");return Object.fromEntries((data||[]).map(r=>[r.job_id,r.status]))}return LS("ip_apps_"+u.id)||{}},
-async sync(u,m){if(!sb)return LS("ip_apps_"+u.id,m);const rows=Object.keys(m).map(i=>({user_id:u.id,job_id:+i,job_title:D[i].title,company:D[i].co,status:m[i]}));
-let r;if(rows.length){r=await sb.from("applications").upsert(rows,{onConflict:"user_id,job_id"});if(r.error)throw r.error}let q=sb.from("applications").delete().eq("user_id",u.id);if(rows.length)q=q.not("job_id","in","("+rows.map(r=>r.job_id).join(",")+")");r=await q;if(r.error)throw r.error}};
+async apps(u){if(sb){const{data,error}=await sb.from("applications").select("job_id,status").eq("user_id",u.id);if(error)throw error;return Object.fromEntries((data||[]).map(r=>[String(r.job_id),r.status]))}return LS("ip_apps_"+u.id)||{}},
+async sync(u,m){if(!sb)return LS("ip_apps_"+u.id,m);const rows=Object.keys(m).filter(i=>D[i]).map(i=>({user_id:u.id,job_id:+i,job_title:D[i].title,company:D[i].co,status:m[i]}));
+let r;if(rows.length){r=await sb.from("applications").upsert(rows,{onConflict:"user_id,job_id"});if(r.error)throw r.error}let q=sb.from("applications").delete().eq("user_id",u.id);if(rows.length)q=q.not("job_id","in",`(${rows.map(r=>r.job_id).join(",")})`);r=await q;if(r.error)throw r.error}};
 const D=[
 ["Software Engineering Intern","NovaStack","Bengaluru","Hybrid","Software",3,25000,["Python","Data Structures","Git","REST APIs","SQL"],"2026-12-15","2026-11-20","Build and ship backend features with the platform team, with code reviews and weekly mentoring."],
 ["Machine Learning Intern","Lumen AI","Remote","Remote","AI/ML",4,30000,["Python","Machine Learning","NumPy","Pandas","scikit-learn"],"2026-12-20","2026-11-25","Train and evaluate models for document understanding and help improve data pipelines."],
@@ -117,14 +120,14 @@ const has=r=>S.skills.some(s=>s.toLowerCase()===r.toLowerCase());
 const match=j=>{const m=j.req.filter(has);return{m,g:j.req.filter(r=>!has(r)),p:Math.round(m.length/j.req.length*100)}};
 const money=n=>"₹"+n.toLocaleString("en-IN"),days=d=>Math.ceil((new Date(d)-new Date())/864e5),opts=(a,s)=>a.map(v=>`<option${v==s?" selected":""}>${v}</option>`).join("");
 const app=h=>{$("#app").innerHTML=h;scrollTo(0,0)};
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
-async function persist(ok){LS("ip_skills",S.skills);if(!S.user){LS("ip_apps_guest",S.saved);return}try{await API.sync(S.user,S.saved);if(ok)toast(ok)}catch(e){console.error(e);toast("❌ Could not save to database: "+(e.message||e))}}
+function toast(t,ms=2400){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),ms)}
+async function persist(ok,prev){LS("ip_skills",S.skills);if(!S.user){LS("ip_apps_guest",S.saved);if(ok)toast(ok);return true}try{await API.sync(S.user,S.saved);if(ok)toast(ok);return true}catch(e){console.error("Supabase sync failed:",e);if(prev!==undefined)S.saved=prev;toast("❌ Could not save to database: "+(e.message||e.details||e),6000);return false}}
 // ---------- navigation ----------
 const NAV=[["home","Search","🔍"],["live","Live Jobs","🌐"],["dash","Dashboard","📊"],["profile","Profile","👤"],["about","About","ℹ️"]];
 function renderNav(){const r=cur();$("#links").innerHTML=NAV.map(n=>`<a href="#/${n[0]}" class="${r===n[0]?"on":""}">${n[1]}</a>`).join("");
 $("#bot").innerHTML=NAV.slice(0,4).map(n=>`<a href="#/${n[0]}" class="${r===n[0]?"on":""}"><b>${n[2]}</b>${n[1]}</a>`).join("");
 $("#auth").innerHTML=S.user?`<span class="mu" style="margin-right:8px">Hi, ${esc((S.user.name||S.user.email).split(" ")[0].split("@")[0])}</span><button class="btn" data-a="out">Logout</button>`:`<a class="btn" href="#/login" style="text-decoration:none">Login</a> <a class="btn p" href="#/signup" style="text-decoration:none">Sign up</a>`}
-const cur=()=>location.hash.replace(/^#\//,"")||"home";
+const cur=()=>{const h=location.hash.replace(/^#\/?/,"");return(!h||/^(access_token|error|type)=/.test(h))?"home":h};
 function route(){const r=cur(),pages={home,live,dash,profile,about,login:()=>auth(0),signup:()=>auth(1)};
 if((r==="dash"||r==="profile")&&!S.user){toast("Please log in first");location.hash="#/login";return}(pages[r]||home)();renderNav()}
 // ---------- home ----------
@@ -160,8 +163,8 @@ function dash(){const ids=Object.keys(S.saved),n=s=>ids.filter(i=>S.saved[i]===s
 app(`<div class="sec"><h1>📊 My Dashboard</h1><p class="mu">Track every internship from saved to offer. ${sb?"☁️ Synced to your database account.":"💾 Saved in this browser (demo mode)."}</p></div><div class="stats">${[["Total",ids.length],["Applied",n("Applied")],["Interviews",n("Interview")],["Offers",n("Offer")]].map(x=>`<div class="card stat"><b>${x[1]}</b>${x[0]}</div>`).join("")}</div>
 ${ids.length?`<div class="kan">${ST.map(s=>`<div class="col"><h4>${s}<span class="mu">${n(s)}</span></h4>${ids.filter(i=>S.saved[i]===s).map(i=>`<div class="k"><b>${esc(D[i].title)}</b><br>${esc(D[i].co)} · due ${D[i].dl}<select data-st="${i}">${opts(ST,s)}</select><button class="btn d" data-del="${i}" style="padding:3px 10px;font-size:12.5px">Remove</button></div>`).join("")}</div>`).join("")}</div>`:`<div class="empty">📭 Nothing here yet.<br><br><a class="btn p" href="#/home" style="text-decoration:none">Find internships</a></div>`}`)}
 // ---------- profile ----------
-async function profile(){const u=S.user,p=await API.profile(u);
-app(`<div class="sec"><h1>👤 My Profile</h1></div><div class="card fm" style="max-width:520px"><label>Email</label><input type="email" value="${esc(u.email)}" disabled>${[["n","Full name",p.full_name||u.name],["c","College",p.college],["ph","Phone",p.phone],["sk","Skills (comma separated)",p.skills||S.skills.join(", ")]].map(f=>`<label>${f[1]}</label><input type="text" id="p_${f[0]}" value="${esc(f[2])}">`).join("")}<button class="btn p" data-a="psave">Save profile</button><div class="msg" id="m"></div></div>`)}
+async function profile(){const u=S.user;let p={},err="";try{p=await API.profile(u)}catch(e){err=e.message||String(e)}
+app(`<div class="sec"><h1>👤 My Profile</h1></div><div class="card fm" style="max-width:520px"><label>Email</label><input type="email" value="${esc(u.email)}" disabled>${[["n","Full name",p.full_name||u.name],["c","College",p.college],["ph","Phone",p.phone],["sk","Skills (comma separated)",p.skills||S.skills.join(", ")]].map(f=>`<label>${f[1]}</label><input type="text" id="p_${f[0]}" value="${esc(f[2])}">`).join("")}<button class="btn p" data-a="psave">Save profile</button><div class="msg${err?" e":""}" id="m">${esc(err)}</div></div>`)}
 // ---------- about ----------
 function about(){app(`<div class="sec"><h1>ℹ️ About InternPath</h1></div><div class="grid g3" style="margin-bottom:30px"><div class="card"><h3>🎯 The problem</h3><p class="mu">Students send many applications without knowing which internships match their skills, and lose track of where each application stands. Listings are scattered across sites, and nothing shows the skills they are missing.</p></div>
 <div class="card"><h3>💡 Our solution</h3><p class="mu">InternPath combines search, a skill-match score with skill-gap hints, live job listings from a public API and a personal application tracker saved in a cloud database.</p></div>
@@ -170,15 +173,18 @@ function about(){app(`<div class="sec"><h1>ℹ️ About InternPath</h1></div><di
 function auth(su){app(`<div class="au"><div class="pr"><h2>${su?"Start your internship journey":"Welcome back"}</h2><ul><li>🎯 Skill-match score for every role</li><li>📊 Track applications in one place</li><li>🌐 Live jobs from a real API</li></ul></div>
 <div class="fm"><h2>${su?"Create account":"Login"}</h2><p class="mu" style="margin:0 0 6px">${su?"It takes less than a minute.":"Log in to see your dashboard."}</p>${su?`<label>Full name</label><input type="text" id="a_n" autocomplete="name">`:""}<label>Email</label><input type="email" id="a_e" autocomplete="email"><label>Password${su?" (min 6 characters)":""}</label><input type="password" id="a_p" autocomplete="${su?"new":"current"}-password">
 <button class="btn p" data-a="${su?"signup":"login"}">${su?"Sign up":"Login"}</button><div class="msg" id="m"></div><p class="mu">${su?`Already registered? <a href="#/login">Login</a>`:`<a href="#" data-a="forgot">Forgot password?</a> · New here? <a href="#/signup">Create account</a>`}</p>
-${sb?"":`<div class="demo">Demo mode: accounts are saved in this browser only. Add your Supabase keys at the top of the file to use the real database and emails.</div>`}</div></div>`)}
+${sb?"":`<div class="demo">Demo mode: accounts are saved in this browser only. ${esc(sbErr||"Add your Supabase keys at the top of the file to use the real database and emails.")}</div>`}</div></div>`)}
 const say=(t,ok)=>{const m=$("#m");if(m){m.textContent=t;m.className="msg "+(ok?"s":"e")}};
-async function afterLogin(){S.user=await API.user();if(!S.user)return;const a=await API.apps(S.user),p=await API.profile(S.user);if(sb&&!p.id)try{await API.saveProfile(S.user,{full_name:S.user.name||""})}catch(e){console.error(e)}S.saved={...S.saved,...a};if(p.skills)S.skills=p.skills.split(",").map(s=>s.trim()).filter(Boolean);LS("ip_apps_guest",{});await persist()}
+let syncingAuth=false;
+async function afterLogin(syncGuest=true){if(syncingAuth)return;syncingAuth=true;try{S.user=await API.user();if(!S.user)return;const guest=LS("ip_apps_guest")||{};let a={};try{a=await API.apps(S.user)}catch(e){console.error("Failed to load applications:",e);toast("❌ Could not load saved applications: "+(e.message||e),6000);S.saved={...S.saved,...guest};return}let p={};try{p=await API.profile(S.user);if(sb&&!p.id)await API.saveProfile(S.user,{full_name:S.user.name||""})}catch(e){console.error("Profile load/init error:",e)}S.saved={...guest,...a};if(p.skills)S.skills=p.skills.split(",").map(s=>s.trim()).filter(Boolean);LS("ip_skills",S.skills);if(syncGuest&&Object.keys(guest).length){const ok=await persist(undefined,{...a});if(ok)LS("ip_apps_guest",{})}}finally{syncingAuth=false}}
 // ---------- events ----------
-document.addEventListener("click",async e=>{const t=e.target,a=t.dataset.a;
-if(t.dataset.save!==undefined){e.stopPropagation();const i=t.dataset.save;if(!S.user){$("#md").classList.remove("on");toast("🔒 Please log in to save internships");location.hash="#/login";return}if(S.saved[i]){delete S.saved[i];persist("Removed from your account")}else{S.saved[i]="Saved";persist(sb?"✅ Saved to your account":"✅ Saved")}list();if($("#md").classList.contains("on"))open_(i);return}
-if(t.dataset.apply!==undefined){if(!S.user){$("#md").classList.remove("on");toast("🔒 Please log in first");location.hash="#/login";return}S.saved[t.dataset.apply]="Applied";persist("✅ Marked as applied and saved");$("#md").classList.remove("on");list();return}
-if(t.dataset.rm!==undefined){S.skills.splice(+t.dataset.rm,1);persist();skills();list();return}
-if(t.dataset.del!==undefined){delete S.saved[t.dataset.del];persist();dash();return}
+document.addEventListener("click",async e=>{const t=e.target,aEl=t.closest("[data-a]"),a=aEl?aEl.dataset.a:undefined;
+const saveBtn=t.closest("[data-save]");
+if(saveBtn){e.stopPropagation();const i=saveBtn.dataset.save;if(!S.user){$("#md").classList.remove("on");toast("🔒 Please log in to save internships");location.hash="#/login";return}const prev={...S.saved},was=!!S.saved[i];if(was)delete S.saved[i];else S.saved[i]="Saved";list();if($("#md").classList.contains("on"))open_(i);const ok=await persist(was?"Removed from your account":(sb?"✅ Saved to your account":"✅ Saved"),prev);if(!ok){list();if($("#md").classList.contains("on"))open_(i)}return}
+const applyBtn=t.closest("[data-apply]");
+if(applyBtn){if(!S.user){$("#md").classList.remove("on");toast("🔒 Please log in first");location.hash="#/login";return}const prev={...S.saved};S.saved[applyBtn.dataset.apply]="Applied";$("#md").classList.remove("on");list();const ok=await persist("✅ Marked as applied and saved",prev);if(!ok)list();return}
+if(t.dataset.rm!==undefined){S.skills.splice(+t.dataset.rm,1);LS("ip_skills",S.skills);skills();list();return}
+if(t.dataset.del!==undefined){const prev={...S.saved};delete S.saved[t.dataset.del];dash();const ok=await persist("Removed from your account",prev);if(!ok)dash();return}
 if(a==="close"||t===$("#md")){$("#md").classList.remove("on");return}
 if(a==="reset"){Object.assign(F,{q:"",loc:"",dom:"",dur:0,pay:0,sort:"match",modes:[],only:false});home();return}
 if(a==="out"){$("#mb").innerHTML=`<h2>Sign out?</h2><p class="mu">Are you sure you want to sign out of InternPath?</p><div class="row"><button class="btn p" data-a="out2">Yes, sign out</button><button class="btn" data-a="close">Cancel</button></div>`;$("#md").classList.add("on");return}
@@ -187,16 +193,17 @@ if(a==="lsearch"){live($("#lq").value);return}
 if(a==="login"||a==="signup"){const n=($("#a_n")||{}).value,e2=$("#a_e").value.trim(),p=$("#a_p").value;if(!e2||p.length<6||(a==="signup"&&!n.trim()))return say("Please fill all fields (password min 6 characters)");
 try{if(a==="signup"){const r=await API.signUp(n.trim(),e2,p);if(r==="confirm")return say("Account created! Check your email to confirm, then log in.",1)}else await API.signIn(e2,p);await afterLogin();toast("Welcome! 🎉");location.hash="#/dash"}catch(x){say(x.message)}return}
 if(a==="forgot"){e.preventDefault();const e2=$("#a_e").value.trim();if(!e2)return say("Enter your email first");try{await API.reset(e2);say("Password reset email sent",1)}catch(x){say(x.message)}return}
-if(a==="psave"){const v=k=>$("#p_"+k).value.trim();try{await API.saveProfile(S.user,{full_name:v("n"),college:v("c"),phone:v("ph"),skills:v("sk")});S.skills=v("sk").split(",").map(s=>s.trim()).filter(Boolean);persist();say("Profile saved ✅",1)}catch(x){say(x.message)}return}
+if(a==="psave"){const v=k=>$("#p_"+k).value.trim();try{await API.saveProfile(S.user,{full_name:v("n"),college:v("c"),phone:v("ph"),skills:v("sk")});S.skills=v("sk").split(",").map(s=>s.trim()).filter(Boolean);LS("ip_skills",S.skills);say("Profile saved ✅",1)}catch(x){say(x.message)}return}
 const c=t.closest(".job");if(c)open_(+c.dataset.id)});
 document.addEventListener("input",e=>{if(e.target.id==="q"){F.q=e.target.value;list()}});
-document.addEventListener("change",e=>{const t=e.target,id=t.id;
-if(t.dataset.st!==undefined){S.saved[t.dataset.st]=t.value;persist();dash();return}
+document.addEventListener("change",async e=>{const t=e.target,id=t.id;
+if(t.dataset.st!==undefined){const prev={...S.saved};S.saved[t.dataset.st]=t.value;dash();const ok=await persist("Status updated",prev);if(!ok)dash();return}
 if(t.dataset.mode){F.modes=[...document.querySelectorAll("[data-mode]:checked")].map(x=>x.dataset.mode);list();return}
 const m={loc:"loc",fd:"dom",fu:"dur",fs:"pay",so:"sort"};if(m[id]){F[m[id]]=["fu","fs"].includes(id)?+t.value:t.value;list()}if(id==="only"){F.only=t.checked;list()}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#md").classList.remove("on");if(e.target.id==="sk"&&e.key==="Enter"){const v=e.target.value.trim();if(v&&!has(v)){S.skills.push(v);persist()}e.target.value="";skills();list()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#md").classList.remove("on");if(e.target.id==="sk"&&e.key==="Enter"){const v=e.target.value.trim();if(v&&!has(v)){S.skills.push(v);LS("ip_skills",S.skills)}e.target.value="";skills();list()}
 if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("job"))open_(+e.target.dataset.id)});
 $("#th").onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark"};
 addEventListener("hashchange",route);
-(async()=>{S.user=await API.user();if(S.user){S.saved={...S.saved,...await API.apps(S.user)}}route()})();
+if(sb){sb.auth.onAuthStateChange(async(ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user&&(!S.user||S.user.id!==session.user.id)){await afterLogin(true);route()}else if(ev==="SIGNED_OUT"){S.user=null;S.saved=LS("ip_apps_guest")||{};route()}})}
+(async()=>{await afterLogin(false);route()})();
 </script></body></html>
