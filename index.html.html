@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InternPath – Find your perfect internship</title>
+<style>
+:root{--bg:#f4f6fc;--card:#fff;--tx:#0e1730;--mu:#5d6988;--bd:#e3e8f3;--pr:#5b4cf0;--pr2:#eceaff;--ok:#0d8a4f;--okb:#e1f7ea;--wa:#b45309;--wab:#fff1dc;--bad:#c0262d;--badb:#fde8e8;--g:linear-gradient(120deg,#4338ca,#7c3aed 55%,#db2777);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1020;--card:#121b30;--tx:#e9eefb;--mu:#9aa8c7;--bd:#24304d;--pr:#8f9dff;--pr2:#1a2447;--ok:#4ade80;--okb:#10301f;--wa:#fbbf24;--wab:#33270d;--bad:#f87171;--badb:#351616}}
+:root[data-theme="dark"]{--bg:#0a1020;--card:#121b30;--tx:#e9eefb;--mu:#9aa8c7;--bd:#24304d;--pr:#8f9dff;--pr2:#1a2447;--ok:#4ade80;--okb:#10301f;--wa:#fbbf24;--wab:#33270d;--bad:#f87171;--badb:#351616}
+*,*:before,*:after{box-sizing:inherit}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(70px + env(safe-area-inset-bottom,0px))}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(640px 320px at 6% -5%,rgba(99,102,241,.2),transparent),radial-gradient(520px 320px at 98% 6%,rgba(236,72,153,.14),transparent)}
+a{color:var(--pr)}.w{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nv{display:flex;align-items:center;gap:10px;height:62px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.4px;text-decoration:none;color:var(--tx);cursor:pointer}.logo span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:2px;margin-left:22px}.links a,.bot a{color:var(--mu);text-decoration:none;font-weight:600;padding:7px 13px;border-radius:10px;transition:.15s}
+.links a:hover{color:var(--pr)}.links a.on{background:var(--pr2);color:var(--pr)}
+.sp{flex:1}
+.btn,.ib{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:11px;padding:8px 15px;font-weight:600;transition:.15s}
+.btn:hover,.ib:hover{transform:translateY(-1px)}.btn.p{border:0;color:#fff;background:var(--g);box-shadow:0 6px 16px rgba(99,60,220,.32)}
+.btn.d{color:var(--bad)}.ib{padding:6px 10px;line-height:1}.ib.on{color:var(--pr);background:var(--pr2);border-color:var(--pr)}
+.bot{display:none}
+.hero{margin-top:22px;padding:42px 32px 30px;border-radius:26px;color:#fff;background:var(--g);position:relative;overflow:hidden;box-shadow:0 20px 46px rgba(99,60,220,.3)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.hero:before{width:280px;height:280px;right:-70px;top:-100px}.hero:after{width:170px;height:170px;right:150px;bottom:-95px}
+.hero>*{position:relative;z-index:1}.hero h1{font-size:clamp(28px,4.8vw,46px);line-height:1.1;letter-spacing:-1px;margin:0 0 10px;max-width:680px}.hero h1 em{font-style:normal;text-decoration:underline wavy rgba(255,255,255,.5);text-underline-offset:6px}
+.hero p{margin:0 0 20px;max-width:560px;opacity:.9;font-size:16px}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:4px 13px;border-radius:20px;font-size:12.5px;font-weight:600;margin-bottom:14px}
+.sbar{display:flex;background:var(--card);padding:7px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.22);max-width:780px;flex-wrap:wrap}
+.sbar input,.sbar select{border:0;background:transparent;color:var(--tx);font:inherit;font-size:15.5px;padding:12px;min-width:0;outline:0}.sbar input{flex:1 1 240px}.sbar select{border-left:1px solid var(--bd)}
+.hst{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}.hst b{font-size:24px;display:block}.hst span{font-size:12.5px;opacity:.85}
+.lay{display:grid;grid-template-columns:270px 1fr;gap:20px;margin:22px 0 40px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;align-self:start;position:sticky;top:82px}
+.f{margin-bottom:15px}.f>label.t{display:block;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);margin-bottom:6px}
+input,select,textarea{font:inherit;color:var(--tx)}.f select,.f input[type=text],.fm input[type=text],.fm input[type=email],.fm input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--bg)}
+.chk{display:flex;gap:8px;align-items:center;padding:2px 0;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{display:inline-flex;gap:5px;align-items:center;background:var(--pr2);color:var(--pr);border-radius:20px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.chip button{all:unset;cursor:pointer;opacity:.7}.chip.ok{background:var(--okb);color:var(--ok)}.chip.ok:before{content:"✓ "}.chip.gap{background:var(--wab);color:var(--wa)}.chip.n{background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.top b{font-size:18px}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.job{display:grid;grid-template-columns:50px 1fr auto;gap:14px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;cursor:pointer;transition:.18s;animation:up .4s both}
+.job:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(99,60,220,.16);border-color:#7c3aed}
+.av{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.job h3{margin:0;font-size:17px}.meta{color:var(--mu);font-size:13.5px;margin:2px 0 9px}
+.side{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ring{--c:var(--ok);width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center}.ring.mid{--c:#f59e0b}.ring.lo{--c:#ef4444}
+.ring span{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:13px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.empty{text-align:center;color:var(--mu);padding:56px 12px;background:var(--card);border:1px dashed var(--bd);border-radius:18px}
+.sec{margin:28px 0 12px}.sec h1{margin:0 0 4px;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.6px}.mu{color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px}.stat b{font-size:30px;display:block;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px}.col{background:var(--card);border:1px solid var(--bd);border-top:4px solid #6366f1;border-radius:16px;padding:12px;min-height:170px}
+.col:nth-child(2){border-top-color:#0ea5e9}.col:nth-child(3){border-top-color:#f59e0b}.col:nth-child(4){border-top-color:#10b981}
+.col h4{margin:0 0 10px;display:flex;justify-content:space-between}.k{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;font-size:13.5px}
+.k select{width:100%;margin:6px 0;padding:5px;border-radius:8px;border:1px solid var(--bd);background:var(--card)}
+.au{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:34px auto;background:var(--card);border:1px solid var(--bd);border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(60,40,140,.16)}
+.au .pr{background:var(--g);color:#fff;padding:40px 32px;display:flex;flex-direction:column;justify-content:center}.au .pr h2{font-size:28px;line-height:1.15;margin:0 0 10px}.au .pr li{margin:8px 0}
+.fm{padding:34px 32px}.fm h2{margin:0 0 4px;font-size:26px}.fm label{display:block;font-weight:600;font-size:13px;margin:13px 0 5px}.fm .btn{width:100%;margin-top:18px;padding:12px}
+.msg{min-height:22px;margin-top:12px;font-size:14px}.msg.e{color:var(--bad)}.msg.s{color:var(--ok)}
+.demo{background:var(--wab);color:var(--wa);border-radius:12px;padding:9px 13px;font-size:13px;margin-top:14px}
+.modal{position:fixed;inset:0;background:rgba(5,10,25,.55);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) 14px 20px;overflow:auto;z-index:30}.modal.on{display:flex}
+.box{background:var(--card);border-radius:22px;max-width:680px;width:100%;padding:24px;animation:up .25s both;box-shadow:0 30px 70px rgba(0,0,0,.35)}.box h2{margin:0}.box h4{margin:18px 0 6px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#111a33;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:40;pointer-events:none;font-weight:600}#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mu);font-size:12.5px;padding:10px 0 30px}
+.skel{height:92px;border-radius:18px;background:linear-gradient(90deg,var(--card),var(--pr2),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.panel{position:static}.kan{grid-template-columns:1fr 1fr}.links{display:none}.au{grid-template-columns:1fr}.au .pr{display:none}
+.bot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}.bot a{font-size:12px;text-align:center;padding:6px 10px}.bot a.on{color:var(--pr)}.bot a b{display:block;font-size:19px;line-height:1.1}}
+@media(max-width:560px){.kan{grid-template-columns:1fr}.hero{padding:28px 18px 22px}.job{grid-template-columns:44px 1fr}.side{grid-column:1/-1;flex-direction:row;justify-content:space-between}.sbar select{border-left:0;border-top:1px solid var(--bd);width:100%}}
+</style></head><body>
+<header><div class="w nv"><a class="logo" href="#/home">Intern<span>Path</span></a><nav class="links" id="links"></nav><div class="sp"></div><span id="auth"></span><button class="ib" id="th" aria-label="Toggle theme">◐</button></div></header>
+<main class="w" id="app"></main><footer>InternPath · Sample listings for demonstration</footer>
+<nav class="bot" id="bot"></nav><div class="modal" id="md"><div class="box" id="mb"></div></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== Paste your Supabase values here (Project Settings -> API). Leave as is for Demo mode. =====
+const CFG={URL:"YOUR_SUPABASE_URL",KEY:"YOUR_SUPABASE_ANON_KEY"};
+// ==============================================================================================
+let sb=null;try{if(/^https?:/.test(CFG.URL))sb=supabase.createClient(CFG.URL,CFG.KEY)}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||"null"):localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const H=async s=>window.crypto&&crypto.subtle?[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join(""):btoa(s);
+const here=()=>location.href.split("#")[0];
+const API={
+async user(){if(sb){const{data:{session}}=await sb.auth.getSession();const u=session&&session.user;return u&&{id:u.id,email:u.email,name:(u.user_metadata||{}).full_name||""}}return LS("ip_user")},
+async signUp(n,e,p){if(sb){const{error}=await sb.auth.signUp({email:e,password:p,options:{data:{full_name:n},emailRedirectTo:here()}});if(error)throw error;return"confirm"}
+const us=LS("ip_users")||{};if(us[e])throw Error("This email is already registered");us[e]={n,p:await H(p)};LS("ip_users",us);LS("ip_user",{id:e,email:e,name:n});return"ok"},
+async signIn(e,p){if(sb){const{error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;return}
+const u=(LS("ip_users")||{})[e];if(!u||u.p!==await H(p))throw Error("Invalid email or password");LS("ip_user",{id:e,email:e,name:u.n})},
+async signOut(){sb?await sb.auth.signOut():localStorage.removeItem("ip_user")},
+async reset(e){if(!sb)throw Error("Password reset emails need Supabase to be connected");const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:here()});if(error)throw error},
+async profile(u){if(sb){const{data}=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();return data||{}}return LS("ip_prof_"+u.id)||{}},
+async saveProfile(u,p){if(sb){const{error}=await sb.from("profiles").upsert({id:u.id,email:u.email,...p});if(error)throw error}else LS("ip_prof_"+u.id,p)},
+async apps(u){if(sb){const{data}=await sb.from("applications").select("job_id,status");return Object.fromEntries((data||[]).map(r=>[r.job_id,r.status]))}return LS("ip_apps_"+u.id)||{}},
+async sync(u,m){if(!sb)return LS("ip_apps_"+u.id,m);const rows=Object.keys(m).map(i=>({user_id:u.id,job_id:+i,job_title:D[i].title,company:D[i].co,status:m[i]}));
+if(rows.length)await sb.from("applications").upsert(rows,{onConflict:"user_id,job_id"});let q=sb.from("applications").delete().eq("user_id",u.id);if(rows.length)q=q.not("job_id","in","("+rows.map(r=>r.job_id).join(",")+")");await q}};
+const D=[
+["Software Engineering Intern","NovaStack","Bengaluru","Hybrid","Software",3,25000,["Python","Data Structures","Git","REST APIs","SQL"],"2026-12-15","2026-11-20","Build and ship backend features with the platform team, with code reviews and weekly mentoring."],
+["Machine Learning Intern","Lumen AI","Remote","Remote","AI/ML",4,30000,["Python","Machine Learning","NumPy","Pandas","scikit-learn"],"2026-12-20","2026-11-25","Train and evaluate models for document understanding and help improve data pipelines."],
+["Frontend Developer Intern","Pixelwave","Bengaluru","Onsite","Web",3,20000,["JavaScript","React","HTML","CSS","Git"],"2026-12-10","2026-11-27","Implement responsive interfaces from design files and write component tests."],
+["Data Analyst Intern","Finlytics","Hyderabad","Hybrid","Data",3,18000,["SQL","Excel","Python","Power BI","Statistics"],"2026-12-05","2026-11-18","Analyse customer data, build dashboards and present insights to product managers."],
+["Cybersecurity Intern","ShieldGrid","Pune","Onsite","Security",6,22000,["Networking","Linux","Python","Security Basics"],"2026-12-30","2026-11-10","Assist with vulnerability assessments and security monitoring under senior engineers."],
+["Full Stack Intern","CartLoop","Remote","Remote","Web",4,28000,["JavaScript","Node.js","React","MongoDB","REST APIs"],"2027-01-05","2026-11-26","Work across the stack on checkout and seller tools for a growing marketplace."],
+["Cloud & DevOps Intern","Skybridge","Bengaluru","Hybrid","Cloud",6,26000,["Linux","Docker","Git","AWS","CI/CD"],"2026-12-18","2026-11-15","Automate deployments and help maintain cloud infrastructure and monitoring."],
+["Product Design Intern","Kiteform","Mumbai","Hybrid","Design",3,15000,["Figma","UX Research","Prototyping"],"2026-12-12","2026-11-22","Design user flows, run usability tests and iterate with engineers."],
+["Android Developer Intern","Appnest","Chennai","Onsite","Mobile",3,17000,["Kotlin","Java","Android","Git"],"2026-12-08","2026-11-12","Build features for a consumer finance app used by over a million people."],
+["Data Science Intern","Quantora","Bengaluru","Onsite","AI/ML",5,35000,["Python","Machine Learning","SQL","Statistics","Pandas"],"2027-01-10","2026-11-28","Develop forecasting models and communicate results to business teams."],
+["C/C++ Embedded Intern","Circuitry Labs","Pune","Onsite","Software",6,20000,["C","C++","Data Structures","Linux"],"2026-12-25","2026-11-05","Write and test firmware for IoT devices alongside hardware engineers."],
+["Content & Growth Intern","Bloomly","Remote","Remote","Marketing",2,10000,["Writing","SEO","Social Media","Analytics"],"2026-12-03","2026-11-24","Create content, run experiments and track growth metrics for a startup."],
+["QA Automation Intern","TestRail Works","Hyderabad","Hybrid","Software",4,16000,["Python","Selenium","Git","SQL"],"2026-12-22","2026-11-19","Write automated test suites and help improve release quality."],
+["Generative AI Intern","Promptly","Remote","Remote","AI/ML",3,40000,["Python","LLMs","APIs","JavaScript","Git"],"2027-01-15","2026-11-29","Prototype LLM-powered features and evaluate their quality with the research team."]
+].map((r,i)=>({id:i,title:r[0],co:r[1],loc:r[2],mode:r[3],dom:r[4],dur:r[5],pay:r[6],req:r[7],dl:r[8],posted:r[9],desc:r[10]}));
+const COL=["#4f46e5,#7c3aed","#059669,#10b981","#f59e0b,#ef4444","#7c3aed,#db2777","#db2777,#f97316","#0891b2,#2563eb"],ST=["Saved","Applied","Interview","Offer"];
+const LOCS=[...new Set(D.map(j=>j.loc))].sort(),DOMS=[...new Set(D.map(j=>j.dom))].sort();
+const S={user:null,skills:LS("ip_skills")||["Python","Git","SQL"],saved:LS("ip_apps_guest")||{}};
+const F={q:"",loc:"",dom:"",dur:0,pay:0,sort:"match",modes:[],only:false};
+const has=r=>S.skills.some(s=>s.toLowerCase()===r.toLowerCase());
+const match=j=>{const m=j.req.filter(has);return{m,g:j.req.filter(r=>!has(r)),p:Math.round(m.length/j.req.length*100)}};
+const money=n=>"₹"+n.toLocaleString("en-IN"),days=d=>Math.ceil((new Date(d)-new Date())/864e5),opts=(a,s)=>a.map(v=>`<option${v==s?" selected":""}>${v}</option>`).join("");
+const app=h=>{$("#app").innerHTML=h;scrollTo(0,0)};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
+async function persist(){LS("ip_skills",S.skills);if(S.user)try{await API.sync(S.user,S.saved)}catch(e){}else LS("ip_apps_guest",S.saved)}
+// ---------- navigation ----------
+const NAV=[["home","Search","🔍"],["live","Live Jobs","🌐"],["dash","Dashboard","📊"],["profile","Profile","👤"],["about","About","ℹ️"]];
+function renderNav(){const r=cur();$("#links").innerHTML=NAV.map(n=>`<a href="#/${n[0]}" class="${r===n[0]?"on":""}">${n[1]}</a>`).join("");
+$("#bot").innerHTML=NAV.slice(0,4).map(n=>`<a href="#/${n[0]}" class="${r===n[0]?"on":""}"><b>${n[2]}</b>${n[1]}</a>`).join("");
+$("#auth").innerHTML=S.user?`<span class="mu" style="margin-right:8px">Hi, ${esc((S.user.name||S.user.email).split(" ")[0].split("@")[0])}</span><button class="btn" data-a="out">Logout</button>`:`<a class="btn" href="#/login" style="text-decoration:none">Login</a> <a class="btn p" href="#/signup" style="text-decoration:none">Sign up</a>`}
+const cur=()=>location.hash.replace(/^#\//,"")||"home";
+function route(){const r=cur(),pages={home,live,dash,profile,about,login:()=>auth(0),signup:()=>auth(1)};
+if((r==="dash"||r==="profile")&&!S.user){toast("Please log in first");location.hash="#/login";return}(pages[r]||home)();renderNav()}
+// ---------- home ----------
+function home(){app(`<section class="hero"><span class="pill">✨ Smart skill matching</span><h1>Find the internship that <em>fits your skills</em></h1><p>Search, filter and see exactly which skills you match and which you still need to land the role.</p>
+<div class="sbar"><input id="q" placeholder="🔍  Search role, company or skill" value="${esc(F.q)}" aria-label="Search"><select id="loc" aria-label="City"><option value="">All locations</option>${opts(LOCS,F.loc)}</select></div>
+<div class="hst"><div><b>${D.length}</b><span>Open roles</span></div><div><b>${DOMS.length}</b><span>Domains</span></div><div><b>₹40K</b><span>Top stipend / month</span></div></div></section>
+<div class="lay"><aside class="panel"><div class="f"><label class="t">Your skills</label><input type="text" id="sk" placeholder="Add skill, press Enter"><div class="chips" id="skl" style="margin-top:8px"></div></div>
+<div class="f"><label class="t">Work mode</label>${["Remote","Hybrid","Onsite"].map(m=>`<label class="chk"><input type="checkbox" data-mode="${m}"${F.modes.includes(m)?" checked":""}> ${m}</label>`).join("")}<label class="chk"><input type="checkbox" id="only"${F.only?" checked":""}> ⭐ Saved only</label></div>
+<div class="f"><label class="t">Domain</label><select id="fd"><option value="">Any domain</option>${opts(DOMS,F.dom)}</select></div>
+<div class="f"><label class="t">Duration</label><select id="fu"><option value="0">Any</option>${[2,4,6].map(n=>`<option value="${n}"${F.dur==n?" selected":""}>Up to ${n} months</option>`).join("")}</select></div>
+<div class="f"><label class="t">Min stipend (₹/month)</label><select id="fs">${[0,10000,20000,30000,40000].map(n=>`<option value="${n}"${F.pay==n?" selected":""}>${n?n.toLocaleString("en-IN")+"+":"Any"}</option>`).join("")}</select></div>
+<div class="f"><label class="t">Sort by</label><select id="so">${[["match","Best skill match"],["pay","Highest stipend"],["new","Newest"],["dl","Deadline soonest"]].map(o=>`<option value="${o[0]}"${F.sort===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></div>
+<button class="btn" data-a="reset" style="width:100%">Reset filters</button></aside><div><div class="top"><b id="cnt"></b></div><div id="list" class="grid"></div></div></div>`);skills();list()}
+const skills=()=>{const e=$("#skl");if(e)e.innerHTML=S.skills.map((s,i)=>`<span class="chip">${esc(s)} <button data-rm="${i}" aria-label="Remove ${esc(s)}">×</button></span>`).join("")};
+function card(j){const x=match(j),c=x.p>=70?"":x.p>=40?"mid":"lo",on=S.saved[j.id];
+return `<article class="job" data-id="${j.id}" tabindex="0"><div class="av" style="background:linear-gradient(135deg,${COL[j.id%6]})">${j.co[0]}</div><div><h3>${esc(j.title)}</h3><div class="meta">${esc(j.co)} · ${j.loc} · ${j.mode} · ${j.dur} mo · ${money(j.pay)}/mo</div><div class="chips">${j.req.map(r=>`<span class="chip ${has(r)?"ok":"n"}">${esc(r)}</span>`).join("")}</div></div>
+<div class="side"><div class="ring ${c}" style="--p:${x.p}"><span>${x.p}%</span></div><button class="ib ${on?"on":""}" data-save="${j.id}" aria-label="Save">${on?"★":"☆"}</button></div></article>`}
+function list(){if(!$("#list"))return;const q=F.q.toLowerCase().trim();
+const a=D.filter(j=>(!q||(j.title+j.co+j.dom+j.req.join(" ")).toLowerCase().includes(q))&&(!F.loc||j.loc===F.loc)&&(!F.dom||j.dom===F.dom)&&(!F.dur||j.dur<=F.dur)&&j.pay>=F.pay&&(!F.modes.length||F.modes.includes(j.mode))&&(!F.only||S.saved[j.id]));
+a.sort((x,y)=>F.sort==="pay"?y.pay-x.pay:F.sort==="new"?y.posted.localeCompare(x.posted):F.sort==="dl"?x.dl.localeCompare(y.dl):match(y).p-match(x).p);
+$("#cnt").textContent=a.length+" internship"+(a.length===1?"":"s")+" found";$("#list").innerHTML=a.length?a.map(card).join(""):`<div class="empty">😕 No internships match these filters.<br>Try removing a filter or searching a broader keyword.</div>`}
+function open_(id){const j=D[id],x=match(j),d=days(j.dl);
+$("#mb").innerHTML=`<h2>${esc(j.title)}</h2><div class="meta">${esc(j.co)} · ${j.loc} · ${j.mode}</div><div class="chips"><span class="chip">${j.dom}</span><span class="chip">${j.dur} months</span><span class="chip">${money(j.pay)}/month</span><span class="chip n">${d>0?d+" days left to apply":"Deadline passed"}</span></div>
+<h4>About the role</h4><p>${esc(j.desc)}</p><h4>Skill match: ${x.p}%</h4><div class="chips">${x.m.map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${x.g.map(s=>`<span class="chip gap">+ ${esc(s)}</span>`).join("")}</div>
+<p class="mu">${x.g.length?"Skills to build before applying: "+x.g.join(", ")+".":"You meet every listed requirement. 🎉"}</p>
+<div class="row"><button class="btn p" data-apply="${id}">Mark as applied</button><button class="btn" data-save="${id}">${S.saved[id]?"Remove from saved":"Save"}</button><button class="btn" data-a="close">Close</button></div>`;$("#md").classList.add("on")}
+// ---------- live jobs ----------
+async function live(q){app(`<div class="sec"><h1>🌐 Live Jobs</h1><p class="mu">Real postings fetched from the Remotive public API.</p></div><div class="sbar" style="box-shadow:none;border:1px solid var(--bd);margin-bottom:16px"><input id="lq" placeholder="Search e.g. intern, python, design" value="${esc(q||"")}"><button class="btn p" data-a="lsearch">Search</button></div><div id="lr" class="grid g3">${'<div class="skel"></div>'.repeat(6)}</div>`);
+try{const r=await fetch("https://remotive.com/api/remote-jobs?limit=24&search="+encodeURIComponent(q||"intern")),d=await r.json();
+$("#lr").innerHTML=d.jobs.length?d.jobs.map(j=>`<div class="card"><h3>${esc(j.title)}</h3><div class="mu">${esc(j.company_name)} · ${esc(j.job_type||"")} · ${esc(j.candidate_required_location)}</div>${/^https:/.test(j.url)?`<p><a href="${esc(j.url)}" target="_blank" rel="noopener">View &amp; apply →</a></p>`:""}</div>`).join(""):`<div class="empty">No results found.</div>`}catch(e){$("#lr").innerHTML=`<div class="empty">Could not load jobs from the API. Please try again.</div>`}}
+// ---------- dashboard ----------
+function dash(){const ids=Object.keys(S.saved),n=s=>ids.filter(i=>S.saved[i]===s).length;
+app(`<div class="sec"><h1>📊 My Dashboard</h1><p class="mu">Track every internship from saved to offer.</p></div><div class="stats">${[["Total",ids.length],["Applied",n("Applied")],["Interviews",n("Interview")],["Offers",n("Offer")]].map(x=>`<div class="card stat"><b>${x[1]}</b>${x[0]}</div>`).join("")}</div>
+${ids.length?`<div class="kan">${ST.map(s=>`<div class="col"><h4>${s}<span class="mu">${n(s)}</span></h4>${ids.filter(i=>S.saved[i]===s).map(i=>`<div class="k"><b>${esc(D[i].title)}</b><br>${esc(D[i].co)} · due ${D[i].dl}<select data-st="${i}">${opts(ST,s)}</select><button class="btn d" data-del="${i}" style="padding:3px 10px;font-size:12.5px">Remove</button></div>`).join("")}</div>`).join("")}</div>`:`<div class="empty">📭 Nothing here yet.<br><br><a class="btn p" href="#/home" style="text-decoration:none">Find internships</a></div>`}`)}
+// ---------- profile ----------
+async function profile(){const u=S.user,p=await API.profile(u);
+app(`<div class="sec"><h1>👤 My Profile</h1></div><div class="card fm" style="max-width:520px"><label>Email</label><input type="email" value="${esc(u.email)}" disabled>${[["n","Full name",p.full_name||u.name],["c","College",p.college],["ph","Phone",p.phone],["sk","Skills (comma separated)",p.skills||S.skills.join(", ")]].map(f=>`<label>${f[1]}</label><input type="text" id="p_${f[0]}" value="${esc(f[2])}">`).join("")}<button class="btn p" data-a="psave">Save profile</button><div class="msg" id="m"></div></div>`)}
+// ---------- about ----------
+function about(){app(`<div class="sec"><h1>ℹ️ About InternPath</h1></div><div class="grid g3" style="margin-bottom:30px"><div class="card"><h3>🎯 The problem</h3><p class="mu">Students send many applications without knowing which internships match their skills, and lose track of where each application stands. Listings are scattered across sites, and nothing shows the skills they are missing.</p></div>
+<div class="card"><h3>💡 Our solution</h3><p class="mu">InternPath combines search, a skill-match score with skill-gap hints, live job listings from a public API and a personal application tracker saved in a cloud database.</p></div>
+<div class="card"><h3>🛠️ Tech stack</h3><p class="mu">HTML, CSS and JavaScript. Supabase (PostgreSQL) for login, database and email. Remotive public API for live jobs. Hosted on Vercel.</p></div></div>`)}
+// ---------- login / signup ----------
+function auth(su){app(`<div class="au"><div class="pr"><h2>${su?"Start your internship journey":"Welcome back"}</h2><ul><li>🎯 Skill-match score for every role</li><li>📊 Track applications in one place</li><li>🌐 Live jobs from a real API</li></ul></div>
+<div class="fm"><h2>${su?"Create account":"Login"}</h2><p class="mu" style="margin:0 0 6px">${su?"It takes less than a minute.":"Log in to see your dashboard."}</p>${su?`<label>Full name</label><input type="text" id="a_n" autocomplete="name">`:""}<label>Email</label><input type="email" id="a_e" autocomplete="email"><label>Password${su?" (min 6 characters)":""}</label><input type="password" id="a_p" autocomplete="${su?"new":"current"}-password">
+<button class="btn p" data-a="${su?"signup":"login"}">${su?"Sign up":"Login"}</button><div class="msg" id="m"></div><p class="mu">${su?`Already registered? <a href="#/login">Login</a>`:`<a href="#" data-a="forgot">Forgot password?</a> · New here? <a href="#/signup">Create account</a>`}</p>
+${sb?"":`<div class="demo">Demo mode: accounts are saved in this browser only. Add your Supabase keys at the top of the file to use the real database and emails.</div>`}</div></div>`)}
+const say=(t,ok)=>{const m=$("#m");if(m){m.textContent=t;m.className="msg "+(ok?"s":"e")}};
+async function afterLogin(){S.user=await API.user();if(!S.user)return;const a=await API.apps(S.user),p=await API.profile(S.user);S.saved={...S.saved,...a};if(p.skills)S.skills=p.skills.split(",").map(s=>s.trim()).filter(Boolean);LS("ip_apps_guest",{});await persist()}
+// ---------- events ----------
+document.addEventListener("click",async e=>{const t=e.target,a=t.dataset.a;
+if(t.dataset.save!==undefined){e.stopPropagation();const i=t.dataset.save;if(S.saved[i]){delete S.saved[i];toast("Removed from saved")}else{S.saved[i]="Saved";toast("Saved ⭐")}persist();list();if($("#md").classList.contains("on"))open_(i);return}
+if(t.dataset.apply!==undefined){S.saved[t.dataset.apply]="Applied";persist();$("#md").classList.remove("on");list();toast("Marked as applied ✅");return}
+if(t.dataset.rm!==undefined){S.skills.splice(+t.dataset.rm,1);persist();skills();list();return}
+if(t.dataset.del!==undefined){delete S.saved[t.dataset.del];persist();dash();return}
+if(a==="close"||t===$("#md")){$("#md").classList.remove("on");return}
+if(a==="reset"){Object.assign(F,{q:"",loc:"",dom:"",dur:0,pay:0,sort:"match",modes:[],only:false});home();return}
+if(a==="out"){await API.signOut();S.user=null;S.saved=LS("ip_apps_guest")||{};toast("Logged out");location.hash="#/home";renderNav();return}
+if(a==="lsearch"){live($("#lq").value);return}
+if(a==="login"||a==="signup"){const n=($("#a_n")||{}).value,e2=$("#a_e").value.trim(),p=$("#a_p").value;if(!e2||p.length<6||(a==="signup"&&!n.trim()))return say("Please fill all fields (password min 6 characters)");
+try{if(a==="signup"){const r=await API.signUp(n.trim(),e2,p);if(r==="confirm")return say("Account created! Check your email to confirm, then log in.",1)}else await API.signIn(e2,p);await afterLogin();toast("Welcome! 🎉");location.hash="#/dash"}catch(x){say(x.message)}return}
+if(a==="forgot"){e.preventDefault();const e2=$("#a_e").value.trim();if(!e2)return say("Enter your email first");try{await API.reset(e2);say("Password reset email sent",1)}catch(x){say(x.message)}return}
+if(a==="psave"){const v=k=>$("#p_"+k).value.trim();try{await API.saveProfile(S.user,{full_name:v("n"),college:v("c"),phone:v("ph"),skills:v("sk")});S.skills=v("sk").split(",").map(s=>s.trim()).filter(Boolean);persist();say("Profile saved ✅",1)}catch(x){say(x.message)}return}
+const c=t.closest(".job");if(c)open_(+c.dataset.id)});
+document.addEventListener("input",e=>{if(e.target.id==="q"){F.q=e.target.value;list()}});
+document.addEventListener("change",e=>{const t=e.target,id=t.id;
+if(t.dataset.st!==undefined){S.saved[t.dataset.st]=t.value;persist();dash();return}
+if(t.dataset.mode){F.modes=[...document.querySelectorAll("[data-mode]:checked")].map(x=>x.dataset.mode);list();return}
+const m={loc:"loc",fd:"dom",fu:"dur",fs:"pay",so:"sort"};if(m[id]){F[m[id]]=["fu","fs"].includes(id)?+t.value:t.value;list()}if(id==="only"){F.only=t.checked;list()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#md").classList.remove("on");if(e.target.id==="sk"&&e.key==="Enter"){const v=e.target.value.trim();if(v&&!has(v)){S.skills.push(v);persist()}e.target.value="";skills();list()}
+if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("job"))open_(+e.target.dataset.id)});
+$("#th").onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark"};
+addEventListener("hashchange",route);
+(async()=>{S.user=await API.user();if(S.user){S.saved={...S.saved,...await API.apps(S.user)}}route()})();
+</script></body></html>
