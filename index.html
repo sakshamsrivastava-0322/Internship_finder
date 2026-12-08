@@ -31,7 +31,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:co
 .lay{display:grid;grid-template-columns:270px 1fr;gap:20px;margin:22px 0 40px}
 .panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;align-self:start;position:sticky;top:82px}
 .f{margin-bottom:15px}.f>label.t{display:block;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);margin-bottom:6px}
-input,select,textarea{font:inherit;color:var(--tx)}.f select,.f input[type=text],.fm input[type=text],.fm input[type=email],.fm input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--bg)}
+input,select,textarea{font:inherit;color:var(--tx)}.f select,.f input[type=text],.fm input[type=text],.fm input[type=email],.fm input[type=password],.fm textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--bg)}
 .chk{display:flex;gap:8px;align-items:center;padding:2px 0;cursor:pointer}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{display:inline-flex;gap:5px;align-items:center;background:var(--pr2);color:var(--pr);border-radius:20px;padding:3px 11px;font-size:12.5px;font-weight:600}
 .chip button{all:unset;cursor:pointer;opacity:.7}.chip.ok{background:var(--okb);color:var(--ok)}.chip.ok:before{content:"✓ "}.chip.gap{background:var(--wab);color:var(--wa)}.chip.n{background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
@@ -62,7 +62,7 @@ input,select,textarea{font:inherit;color:var(--tx)}.f select,.f input[type=text]
 .box{background:var(--card);border-radius:22px;max-width:680px;width:100%;padding:24px;animation:up .25s both;box-shadow:0 30px 70px rgba(0,0,0,.35)}.box h2{margin:0}.box h4{margin:18px 0 6px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#111a33;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:40;pointer-events:none;font-weight:600}#toast.on{opacity:1;transform:translate(-50%,0)}
 footer{text-align:center;color:var(--mu);font-size:12.5px;padding:10px 0 30px}
-.skel{height:92px;border-radius:18px;background:linear-gradient(90deg,var(--card),var(--pr2),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.skel{height:92px;border-radius:18px;background:linear-gradient(90deg,var(--card),var(--pr2),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}@keyframes h{to{background-position:-200% 0}}
 @media(max-width:900px){.lay{grid-template-columns:1fr}.panel{position:static}.kan{grid-template-columns:1fr 1fr}.links{display:none}.au{grid-template-columns:1fr}.au .pr{display:none}
 .bot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}.bot a{font-size:12px;text-align:center;padding:6px 10px}.bot a.on{color:var(--pr)}.bot a b{display:block;font-size:19px;line-height:1.1}}
 @media(max-width:560px){.kan{grid-template-columns:1fr}.hero{padding:28px 18px 22px}.job{grid-template-columns:44px 1fr}.side{grid-column:1/-1;flex-direction:row;justify-content:space-between}.sbar select{border-left:0;border-top:1px solid var(--bd);width:100%}}
@@ -74,10 +74,8 @@ footer{text-align:center;color:var(--mu);font-size:12.5px;padding:10px 0 30px}
 <script>if(!window.supabase)document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-// ===== Paste your Supabase values here (Project Settings -> API). Leave as is for Demo mode. =====
 const FALLBACK_CFG={URL:"https://hiyldllgptjctzikdeal.supabase.co",KEY:"sb_publishable_svd4jdWOK6xvPLs-nbov2w_4mDs3dsB"};
 const CFG={URL:(window.CFG&&(window.CFG.SUPABASE_URL||window.CFG.URL))||FALLBACK_CFG.URL,KEY:(window.CFG&&(window.CFG.SUPABASE_KEY||window.CFG.KEY))||FALLBACK_CFG.KEY};
-// ==============================================================================================
 let sb=null,sbErr="";try{const sdk=window.supabase||(typeof supabase!=="undefined"?supabase:null);if(!/^https?:/.test(CFG.URL)||!CFG.KEY){sbErr="Add your Supabase URL and key to connect the real database."}else if(!sdk){sbErr="Supabase library could not load from CDN (check internet or adblocker)."}else{sb=sdk.createClient(CFG.URL,CFG.KEY)}}catch(e){sbErr="Supabase init error: "+(e.message||e);console.error(sbErr)}
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||"null"):localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
@@ -153,7 +151,12 @@ function open_(id){const j=D[id],x=match(j),d=days(j.dl);
 $("#mb").innerHTML=`<h2>${esc(j.title)}</h2><div class="meta">${esc(j.co)} · ${j.loc} · ${j.mode}</div><div class="chips"><span class="chip">${j.dom}</span><span class="chip">${j.dur} months</span><span class="chip">${money(j.pay)}/month</span><span class="chip n">${d>0?d+" days left to apply":"Deadline passed"}</span></div>
 <h4>About the role</h4><p>${esc(j.desc)}</p><h4>Skill match: ${x.p}%</h4><div class="chips">${x.m.map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${x.g.map(s=>`<span class="chip gap">+ ${esc(s)}</span>`).join("")}</div>
 <p class="mu">${x.g.length?"Skills to build before applying: "+x.g.join(", ")+".":"You meet every listed requirement. 🎉"}</p>
-<div class="row"><button class="btn p" data-apply="${id}">Mark as applied</button><button class="btn" data-save="${id}">${S.saved[id]?"Remove from saved":"Save"}</button><button class="btn" data-a="close">Close</button></div>`;$("#md").classList.add("on")}
+<div class="row"><button class="btn p" data-a="apply-form" data-id="${id}">Apply Now</button><button class="btn" data-save="${id}">${S.saved[id]?"Remove from saved":"Save"}</button><button class="btn" data-a="close">Close</button></div>`;$("#md").classList.add("on")}
+function applyForm(id){const j=D[id];$("#mb").innerHTML=`<h2>Apply to ${esc(j.co)}</h2><p class="mu">Role: ${esc(j.title)}</p>
+<div class="fm"><label>Full Name</label><input type="text" id="ap_n" value="${esc(S.user.name||"")}">
+<label>Why are you a good fit? (Briefly explain your relevant skills)</label><textarea id="ap_m" rows="4" placeholder="Mention your experience with ${j.req.slice(0,3).join(", ")}..."></textarea>
+<label>Resume Link (Google Drive / Portfolio)</label><input type="text" id="ap_r" placeholder="https://...">
+<button class="btn p" data-a="apply-submit" data-id="${id}">Submit Application</button><button class="btn" data-a="close">Cancel</button><div id="am"></div></div>`;}
 // ---------- live jobs ----------
 async function live(q){app(`<div class="sec"><h1>🌐 Live Jobs</h1><p class="mu">Real postings fetched from the Remotive public API.</p></div><div class="sbar" style="box-shadow:none;border:1px solid var(--bd);margin-bottom:16px"><input id="lq" placeholder="Search e.g. intern, python, design" value="${esc(q||"")}"><button class="btn p" data-a="lsearch">Search</button></div><div id="lr" class="grid g3">${'<div class="skel"></div>'.repeat(6)}</div>`);
 try{const r=await fetch("https://remotive.com/api/remote-jobs?limit=24&search="+encodeURIComponent(q||"intern")),d=await r.json();
@@ -181,8 +184,8 @@ async function afterLogin(syncGuest=true){if(syncingAuth)return;syncingAuth=true
 document.addEventListener("click",async e=>{const t=e.target,aEl=t.closest("[data-a]"),a=aEl?aEl.dataset.a:undefined;
 const saveBtn=t.closest("[data-save]");
 if(saveBtn){e.stopPropagation();const i=saveBtn.dataset.save;if(!S.user){$("#md").classList.remove("on");toast("🔒 Please log in to save internships");location.hash="#/login";return}const prev={...S.saved},was=!!S.saved[i];if(was)delete S.saved[i];else S.saved[i]="Saved";list();if($("#md").classList.contains("on"))open_(i);const ok=await persist(was?"Removed from your account":(sb?"✅ Saved to your account":"✅ Saved"),prev);if(!ok){list();if($("#md").classList.contains("on"))open_(i)}return}
-const applyBtn=t.closest("[data-apply]");
-if(applyBtn){if(!S.user){$("#md").classList.remove("on");toast("🔒 Please log in first");location.hash="#/login";return}const prev={...S.saved};S.saved[applyBtn.dataset.apply]="Applied";$("#md").classList.remove("on");list();const ok=await persist("✅ Marked as applied and saved",prev);if(!ok)list();return}
+if(a==="apply-form"){if(!S.user){$("#md").classList.remove("on");toast("🔒 Please log in first");location.hash="#/login";return}applyForm(aEl.dataset.id);return}
+if(a==="apply-submit"){const id=aEl.dataset.id,msg=$("#am");if(!$("#ap_n").value||!$("#ap_m").value||!$("#ap_r").value){msg.textContent="Please fill all fields";msg.style.color="var(--bad)";return}const prev={...S.saved};S.saved[id]="Applied";$("#md").classList.remove("on");list();await persist("🚀 Application submitted successfully!",prev);return}
 if(t.dataset.rm!==undefined){S.skills.splice(+t.dataset.rm,1);LS("ip_skills",S.skills);skills();list();return}
 if(t.dataset.del!==undefined){const prev={...S.saved};delete S.saved[t.dataset.del];dash();const ok=await persist("Removed from your account",prev);if(!ok)dash();return}
 if(a==="close"||t===$("#md")){$("#md").classList.remove("on");return}
